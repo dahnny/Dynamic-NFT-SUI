@@ -1,0 +1,17 @@
+# mint_nft.yaml
+---
+gasBudget: 100000000
+
+transactions:
+  - MoveCall:
+      package: "@PACKAGE_ID@"
+      module: "dynamic_nft"
+      function: "mint"
+      arguments:
+        - "My First Dynamic NFT"
+        - "https://example.com/img/v1.png"
+      assign: nft
+
+  - TransferObjects:
+      objects: ["$nft"]
+      address: "@@MY_ADDRESS@@"
